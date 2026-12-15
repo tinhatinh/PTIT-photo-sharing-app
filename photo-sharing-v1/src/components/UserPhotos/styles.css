@@ -1,0 +1,49 @@
+.user-photos-container {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stepper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #f5f7fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.photo-card-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background-color: #111111;
+  display: block;
+}
+
+.comment-item {
+  padding: 10px 12px;
+  background-color: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #eeeeee;
+  margin-bottom: 10px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+}

@@ -1,0 +1,10 @@
+.main-topbar-buffer {
+  margin-top: 72px;
+}
+
+.main-grid-item {
+  height: calc(100vh - 90px);
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
