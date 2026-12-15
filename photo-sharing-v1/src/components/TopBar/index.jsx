@@ -19,7 +19,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { apiUpload } from "../../lib/fetchModelData";
 import "./styles.css";
 
-const AUTHOR_NAME = "Photo Sharing App";
+const AUTHOR_NAME = "B23DCAT040 - Phan Thành Danh";
 
 /**
  * TopBar component - Displays author/app title on the left,
