@@ -19,6 +19,20 @@
 - Xem danh sách các bình luận theo từng người dùng
 - Thêm bình luận mới cho ảnh và tải ảnh mới lên hệ thống
 
+## Giao diện ứng dụng
+
+**Đăng nhập và đăng ký tài khoản**
+
+![Màn hình đăng nhập và đăng ký](./docs/login-register.png)
+
+**Danh sách và thông tin chi tiết người dùng**
+
+![Màn hình chi tiết người dùng](./docs/user-detail.png)
+
+**Xem ảnh, chế độ Stepper và bình luận**
+
+![Màn hình xem ảnh và bình luận](./docs/user-photos.png)
+
 ## Hướng dẫn cài đặt và chạy dự án
 
 ### 1. Chạy Backend (`photo-sharing-server`)
