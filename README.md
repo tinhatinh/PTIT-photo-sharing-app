@@ -1,72 +1,62 @@
-# Photo Sharing Full-Stack Application
+# Photo Sharing App
 
-Complete full-stack implementation covering **Lab 1 (SPA + Extra Credit)**, **Lab 2 (Appserver & MongoDB + Extra Credit)**, and **Final Project (Login, Comments, Photo Upload, Registration & Passwords)**.
+Ứng dụng web chia sẻ ảnh (Photo Sharing) xây dựng bằng React, Material UI, Express và MongoDB.
 
-## Project Structure
+- **Sinh viên thực hiện:** Phan Thành Danh
+- **Mã sinh viên:** B23DCAT040
 
-- `photo-sharing-v1/` — React + Material-UI + React Router v6 frontend
-- `photo-sharing-server/` — Express + Mongoose + MongoDB backend REST API
-- `.devcontainer/devcontainer.json` — Ready-to-run GitHub Codespaces configuration
+## Cấu trúc thư mục
 
-## Features Implemented
+- `photo-sharing-v1/`: Giao diện người dùng (React, React Router, Material UI)
+- `photo-sharing-server/`: Backend REST API (Node.js, Express, Mongoose, MongoDB)
 
-### Lab 1 — Single Page Application
-- Master-Detail Material-UI layout (`TopBar`, `UserList`, `UserDetail`, `UserPhotos`)
-- Deep linking with React Router (`/users`, `/users/:userId`, `/photos/:userId`, `/photos/:userId/:photoId`)
-- `lib/fetchModelData.js` fetching real JSON models from the backend server
-- **Extra Credit (Advanced Features)**: `"Enable Advanced Features"` checkbox in `TopBar` (disabled by default) toggling a single-photo stepper with disabled boundary buttons and bookmarkable/shareable URLs (`/photos/:userId/:photoId`)
+## Chức năng chính
 
-### Lab 2 — Appserver & Database (MongoDB + Mongoose)
-- `GET /user/list` — minimal user fields (`_id`, `first_name`, `last_name`)
-- `GET /user/:id` — user profile details (`400` on invalid/missing ID)
-- `GET /photosOfUser/:id` — assembled photos with populated minimal commenter info (`400` on invalid/missing ID)
-- `GET /test/info` — `SchemaInfo` metadata
-- `db/dbLoad.js` — fixed & updated seed script populating `login_name` and salted-hashed password (`weak`)
-- **Extra Credit (Count Bubbles & User Comments View)**:
-  - Green photo count bubble and red comment count bubble next to each user in `UserList`
-  - Clicking the red comment bubble opens `/comments/:userId` (`UserComments`) showing thumbnails and comments; clicking navigates to that photo
+- Đăng ký tài khoản mới, đăng nhập và đăng xuất
+- Xem danh sách người dùng kèm thống kê số ảnh và số bình luận
+- Xem thông tin chi tiết người dùng và danh sách ảnh đã đăng
+- Chế độ xem từng ảnh (stepper) có hỗ trợ đường dẫn trực tiếp cho từng ảnh
+- Xem danh sách các bình luận theo từng người dùng
+- Thêm bình luận mới cho ảnh và tải ảnh mới lên hệ thống
 
-### Final Project — Full-Stack Interactive Features
-- **Simple Login & Session/JWT Auth**:
-  - `POST /admin/login`, `POST /admin/logout`, `GET /admin/session`
-  - All protected endpoints return `401 Unauthorized` when not logged in
-  - `TopBar` shows `"Please Login"` when logged out, and `"Hi <firstname>"` + `"Add Photo"` + `"Logout"` when logged in
-  - All routes redirect to `LoginRegister` and `UserList` stays unpopulated when logged out
-- **New Comments**: `POST /commentsOfPhoto/:photo_id` (rejects empty comments with `400`, updates UI and comment count immediately)
-- **Photo Uploading**: `POST /photos/new` with `"Add Photo"` button & dialog in `TopBar`, saving uniquely named files to `photo-sharing-server/images/`
-- **Registration & Passwords**: `POST /user` with `"Register Me"` form, hidden password + confirm password validation, unique `login_name` check, and salted `scrypt` password hashing
+## Hướng dẫn cài đặt và chạy dự án
 
-## Running Locally or in GitHub Codespaces
+### 1. Chạy Backend (`photo-sharing-server`)
 
-### 1. Configure MongoDB & Seed Database
 ```bash
 cd photo-sharing-server
-cp .env.example .env
-# Edit .env and set DB_URL to your MongoDB Atlas connection string
 npm install
-node ./db/dbLoad.js
+cp .env.example .env
 ```
 
-Demo accounts created by `dbLoad.js` (password: `weak`):
-`malcolm`, `ripley`, `took`, `kenobi`, `ludgate`, `ousterhout`
+Mở file `.env` và cập nhật chuỗi kết nối MongoDB vào biến `DB_URL`, sau đó khởi tạo dữ liệu mẫu và chạy server:
 
-### 2. Start Backend Server (Port 8081)
 ```bash
-cd photo-sharing-server
+node ./db/dbLoad.js
 npm start
 ```
 
-### 3. Start Frontend App (Port 3000)
+Server chạy mặc định tại cổng `8081`.
+
+### 2. Chạy Frontend (`photo-sharing-v1`)
+
+Mở một terminal khác:
+
 ```bash
 cd photo-sharing-v1
 npm install
 npm start
 ```
 
-> **GitHub Codespaces note**: Make sure port `8081` is set to **Public** in the Ports tab so the browser on port `3000` can reach the backend. `fetchModelData.js` automatically detects Codespaces `-3000.app.github.dev` -> `-8081.app.github.dev`!
+Ứng dụng chạy mặc định tại `http://localhost:3000`.
 
-## Opening in StackBlitz
+## Tài khoản mẫu
 
-After pushing this repository to GitHub (`https://github.com/<your-username>/<your-repo>`), you can open each project directly in StackBlitz:
-- Frontend: `https://stackblitz.com/github/<your-username>/<your-repo>/tree/main/photo-sharing-v1`
-- Backend: `https://stackblitz.com/github/<your-username>/<your-repo>/tree/main/photo-sharing-server`
+Sau khi chạy `node ./db/dbLoad.js`, có thể đăng nhập bằng các tài khoản sau (mật khẩu: `weak`):
+
+- `malcolm`
+- `ripley`
+- `took`
+- `kenobi`
+- `ludgate`
+- `ousterhout`
